@@ -62,7 +62,7 @@ export function HeroSection() {
                 width={800}
                 height={800}
                 src="/images/hero_banner.jpg"
-                alt="Ayushi - Full Stack Developer"
+                alt="Ayushi Diyora, Frontend and Full-Stack Next.js Developer"
                 className="object-cover w-full h-full"
               />
             </div>

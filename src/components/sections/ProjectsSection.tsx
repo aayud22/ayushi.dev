@@ -19,7 +19,7 @@ function ProjectCard({ p }: { p: Project }) {
         <Image
           fill
           src={imgSrc || FALLBACK_IMAGE}
-          alt={p?.title || "Project thumbnail"}
+          alt={`${p.title} project preview: ${p.description}`}
           onError={() => setImgSrc(FALLBACK_IMAGE)}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(min-width: 1152px) 384px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"

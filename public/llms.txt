@@ -1,31 +1,34 @@
 # Ayushi Diyora
 
-> Frontend Developer specializing in React.js, Next.js, and TypeScript with 2+ years of experience building fast, scalable web applications and intuitive user interfaces.
+> Frontend & Full-Stack Next.js Developer based in Surat, Gujarat, India.
 
-## About
-Ayushi Diyora is a Frontend Developer based in Surat, Gujarat, India. She specializes in building production-grade web applications, interactive dashboards, and responsive digital products using modern web technologies including Next.js, React, TypeScript, and Tailwind CSS.
+## Identity and Availability
+
+Ayushi Diyora is a frontend and full-stack web developer with 4+ years of experience building web applications, dashboards, and responsive digital products. Based in Surat, Gujarat, India, she is open to global remote work and freelance contracts.
 
 - Website: https://ayushi-dev.vercel.app
+- Location: Surat, Gujarat, India
+- Experience: 4+ years
+- Availability: Global remote roles and freelance contracts
+
+## Core Stack and Proven Impact
+
+- **Frontend:** React.js, Next.js 15 (App Router), TypeScript, JavaScript, Tailwind CSS
+- **Backend and data:** Node.js, Express.js, MongoDB, Supabase
+- **State and fetching:** TanStack Query, Redux Toolkit
+- **Professional impact:** Improved frontend application performance by 40% at CodeAlchemy Pvt Ltd through code optimization, efficient rendering, and frontend performance practices.
+
+## Key Projects and Case Studies
+
+- [ScrapeSmart AI case study](https://ayushi-dev.vercel.app/projects/scrapesmart-ai): Replaces brittle selector-based scraping with conversational website Q&A; tested on 150+ sites with 1.8–3.2 second end-to-end latency.
+- [Lumina Metrics](https://lumina-metrics-ad.vercel.app/): Combines KPI tracking, data visualizations, and activity insights in a responsive SaaS analytics dashboard.
+- [Growchief](https://prod-grow-chief-nine.vercel.app/): Helps farmers and stakeholders explore an agricultural platform through intuitive navigation and a responsive interface.
+- [TG Immigration](https://tgimmigration.com): Presents immigration services through a clear, mobile-friendly client-facing website.
+
+## Profiles and Direct Contact
+
 - GitHub: https://github.com/aayud22
 - LinkedIn: https://www.linkedin.com/in/ayushie-diyora
 - Email: aayushid81@gmail.com
+- Phone: +91 8780684875
 - Calendly: https://calendly.com/aayushid81/30min
-
-## Core Skills
-- **Frontend**: Next.js (App Router), React.js, TypeScript, JavaScript, Tailwind CSS, Framer Motion, HTML5, CSS3
-- **State & Data**: TanStack Query (React Query), Redux Toolkit, Context API, REST APIs
-- **Backend & Database**: Node.js, Express.js, MongoDB, Mongoose
-- **Tooling & Practices**: Git, GitHub, Vercel, Responsive UI, Core Web Vitals Optimization, SEO / AEO
-
-## Key Projects
-- [ScrapeSmart AI](https://scrape-smart-ai.vercel.app/): AI-powered web scraper that extracts content from any website URL and answers questions conversationally. Case study available at https://ayushi-dev.vercel.app/projects/scrapesmart-ai.
-- [Lumina Metrics](https://lumina-metrics-ad.vercel.app/): Modern SaaS analytics dashboard with interactive data visualizations, KPI tracking, and responsive management interfaces.
-- [Growchief](https://prod-grow-chief-nine.vercel.app/): Agricultural platform interface featuring fluid animations, clean design system, and responsive UX.
-- [TG Immigration](https://tgimmigration.com): Clean, client-centric digital platform for an immigration consultancy.
-
-## Pages & Navigation
-- [Home](https://ayushi-dev.vercel.app): Full portfolio, featured projects, experience, and testimonials.
-- [Projects](https://ayushi-dev.vercel.app/projects): Comprehensive portfolio of client and personal projects.
-- [Skills](https://ayushi-dev.vercel.app/skills): Detailed technical competencies and proficiency levels.
-- [Contact](https://ayushi-dev.vercel.app/contact): Get in touch via contact form or Calendly booking.
-- [Review](https://ayushi-dev.vercel.app/review): Client testimonials and review submission.

@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: caseStudy.metaTitle,
     description: caseStudy.metaDescription,
+    alternates: { canonical: url },
     openGraph: {
       title: caseStudy.metaTitle,
       description: caseStudy.metaDescription,
@@ -66,8 +67,39 @@ export default async function CaseStudyPage({ params }: Props) {
     notFound();
   }
 
+  const url = `https://ayushi-dev.vercel.app/projects/${slug}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: caseStudy.title,
+        description: caseStudy.metaDescription,
+        applicationCategory: "WebApplication",
+        operatingSystem: "Web",
+        url: caseStudy.liveUrl ?? url,
+        image: caseStudy.ogImage,
+        author: { "@id": "https://ayushi-dev.vercel.app/#person" },
+      },
+      {
+        "@type": "Article",
+        headline: caseStudy.title,
+        description: caseStudy.metaDescription,
+        image: caseStudy.ogImage,
+        author: { "@id": "https://ayushi-dev.vercel.app/#person" },
+        mainEntityOfPage: url,
+      },
+    ],
+  };
+
   return (
     <PageLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <main className="w-full flex-1 pt-32 pb-20 bg-white">
         <CursorRings />
         <Container>

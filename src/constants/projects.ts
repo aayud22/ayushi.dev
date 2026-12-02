@@ -14,7 +14,7 @@ export const PROJECTS: Project[] = [
   {
     id: 1,
     title: "ScrapeSmart AI",
-    description: "AI-powered web scraper that reads any website URL and answers user questions with intelligent, concise responses. Built with Next.js, TypeScript, and advanced scraping logic.",
+    description: "Replaces fragile selector-based scraping with plain-language website Q&A; Next.js, TypeScript, and Gemini deliver answers in 1.8–3.2 seconds across 150+ tested sites.",
     image: "/images/scrape_smart_AI.jpg",
     tags: ["Next.js", "TypeScript", "AI", "Web Scraping"],
     liveUrl: "https://scrape-smart-ai.vercel.app/",
@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
   {
     id: 2,
     title: "Lumina Metrics",
-    description: "Modern SaaS analytics dashboard with interactive data visualizations, KPI tracking, activity insights, and responsive management interfaces.",
+    description: "Brings scattered KPIs and activity insights into one responsive analytics dashboard, built with Next.js, TypeScript, React, and Recharts for clearer day-to-day decisions.",
     image: "/images/lumina_metrics.jpg",
     tags: ["Next.js", "TypeScript", "React.js", "Recharts"],
     liveUrl: "https://lumina-metrics-ad.vercel.app/",
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
   {
     id: 3,
     title: "Growchief",
-    description: "Modern agricultural platform interface with smooth animations, intuitive UX, and clean design system. Focused on delivering exceptional user experience for farmers and stakeholders.",
+    description: "Makes agricultural services easier for farmers and stakeholders to explore through an intuitive, responsive platform built with Next.js, Framer Motion, and a consistent UI system.",
     image: "/images/grow_chief.jpg",
     tags: ["Next.js", "Framer Motion", "UI/UX Design"],
     liveUrl: "https://prod-grow-chief-nine.vercel.app/",
@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
   {
     id: 4,
     title: "TG Immigration",
-    description: "A modern, responsive website built for TG Immigration to establish a professional digital presence and clearly showcase their immigration services. Focused on clean UI, responsive layouts, intuitive navigation, and a user-friendly experience across devices.",
+    description: "Gives TG Immigration a clear, mobile-friendly way to present its services and guide prospective clients, built with Next.js, React, and Tailwind CSS.",
     image: "/images/tg-immigration.png",
     tags: ["Next.js", "React", "Tailwind CSS", "UI/UX Design"],
     liveUrl: "https://tgimmigration.com",
@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
   {
     id: 5,
     title: "Personal Portfolio",
-    description: "High-performance developer portfolio built with Next.js 15, Tailwind CSS, and Framer Motion. Features smooth animations, excellent lighthouse scores, and a strong personal brand presence.",
+    description: "Showcases projects and expertise in a responsive portfolio built with Next.js 15, Tailwind CSS, and Framer Motion, including the 40% frontend performance improvement delivered at CodeAlchemy.",
     image: "/images/portfolio.jpg",
     tags: ["Next.js", "Tailwind", "Framer Motion"],
     liveUrl: "https://ayushi-dev.vercel.app/",

@@ -5,9 +5,12 @@ import { Analytics } from "@vercel/analytics/next";
 import ChatWidget from "@/components/chatbot/ChatWidget";
 import { getYearsOfExperience } from "@/constants/experience";
 import { GoogleAnalyticsPageview } from "@/components/analytics/GoogleAnalyticsPageview";
+import { FAQ_ITEMS } from "@/content/faq";
 
-const SITE_TITLE = "Ayushi Diyora | Frontend Developer | React.js & Next.js";
-const JOB_TITLE = "Frontend Developer | React.js & Next.js";
+const SITE_TITLE =
+  "Ayushi Diyora | Frontend & Full-Stack Next.js Developer";
+const JOB_TITLE = "Ayushi Diyora | Frontend & Full-Stack Next.js Developer";
+const SITE_URL = "https://ayushi-dev.vercel.app";
 const yearsExp = getYearsOfExperience();
 
 export const metadata: Metadata = {
@@ -48,6 +51,17 @@ export const metadata: Metadata = {
     description: `Portfolio of Ayushi, a passionate ${JOB_TITLE} building performant web apps.`,
     images: ["https://ayushi-dev.vercel.app/images/hero_banner.jpg"],
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     google: "fMJzsrlRcdAyDRIyX7gUhqMoZeDMDsHbepeOoa2-CWk",
     other: {
@@ -68,58 +82,68 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // AEO / Structured Data for AI & Search Engines
-  const personSchema = {
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": ["Person", "ProfilePage"],
-    name: "Ayushi",
-    url: "https://ayushi-dev.vercel.app/",
-    image: "https://ayushi-dev.vercel.app/images/hero_banner.jpg",
-    jobTitle: JOB_TITLE,
-    description: `A passionate ${JOB_TITLE} based in Surat, Gujarat. Specializes in MERN stack and building performant web applications.`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Surat",
-      addressRegion: "Gujarat",
-      addressCountry: "IN"
-    },
-    knowsAbout: ["Next.js", "React", "Node.js", "MongoDB", "Express.js", "Tailwind CSS", "TypeScript", "Full Stack Development", "MERN Stack"],
-    sameAs: [
-      "https://github.com/aayud22",
-      "https://www.linkedin.com/in/ayushie-diyora"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Ayushi Diyora",
+        alternateName: "Ayushi",
+        url: `${SITE_URL}/`,
+        image: `${SITE_URL}/images/hero_banner.jpg`,
+        jobTitle: JOB_TITLE,
+        worksFor: {
+          "@type": "Organization",
+          name: "CodeAlchemy Pvt Ltd",
+        },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Surat",
+          addressRegion: "Gujarat",
+          addressCountry: "IN",
+        },
+        knowsAbout: [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Tailwind CSS",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Supabase",
+          "TanStack Query",
+          "Redux Toolkit",
+          "Full-Stack Development",
+        ],
+        sameAs: [
+          "https://github.com/aayud22",
+          "https://www.linkedin.com/in/ayushie-diyora",
+        ],
+        email: "aayushid81@gmail.com",
+        telephone: "+918780684875",
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: SITE_TITLE,
+        publisher: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
     ],
-    email: "aayushid81@gmail.com"
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Who is Ayushi?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Ayushi is a passionate ${JOB_TITLE} based in Surat, Gujarat. She specializes in the MERN stack and building scalable, performant web applications.`
-        }
-      },
-      {
-        "@type": "Question",
-        name: "What are Ayushi's core skills?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Her core skills include React, Next.js, Node.js, Express.js, MongoDB, TypeScript, and Tailwind CSS."
-        }
-      },
-      {
-        "@type": "Question",
-        name: "Is Ayushi available for Full Stack Developer roles?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, Ayushi is actively looking for new opportunities as a Full Stack Developer. She is based in Surat but is open to remote work globally."
-        }
-      }
-    ]
   };
 
   return (
@@ -127,11 +151,9 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="bg-slate-50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white" suppressHydrationWarning>
