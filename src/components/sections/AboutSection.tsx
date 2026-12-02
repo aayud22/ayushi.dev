@@ -15,7 +15,7 @@ export function AboutSection() {
                 fill
                 className="object-cover"
                 src="/images/about_banner.jpg"
-                alt="Ayushi working on laptop"
+                alt="Ayushi Diyora working on web development projects"
                 sizes="(min-width: 1152px) 576px, (min-width: 1024px) 50vw, (min-width: 640px) 576px, 100vw"
               />
             </div>

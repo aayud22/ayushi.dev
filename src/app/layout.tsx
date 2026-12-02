@@ -15,8 +15,7 @@ const yearsExp = getYearsOfExperience();
 
 export const metadata: Metadata = {
   title: SITE_TITLE,
-  description:
-    `Portfolio of Ayushi, a passionate ${JOB_TITLE} with ${yearsExp}+ years of experience building performant, scalable web applications using the MERN stack, Next.js, and TypeScript.`,
+  description: `Ayushi Diyora — Frontend & Full-Stack Next.js Developer (${yearsExp}+ yrs exp) building fast React, TypeScript & AI web apps. Available for freelance.`,
   keywords: ["Ayushi", "Full Stack Developer", "Next.js", "React", "MERN Stack", "Frontend Developer", "Backend Developer", "Software Engineer", "Surat", "Gujarat"],
   authors: [{ name: "Ayushi", url: "https://ayushi-dev.vercel.app/" }],
   creator: "Ayushi",

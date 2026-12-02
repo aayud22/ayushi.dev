@@ -5,7 +5,7 @@ export const scrapesmartAi: CaseStudy = {
   title: "ScrapeSmart AI",
   metaTitle: "ScrapeSmart AI Case Study | Ayushi",
   metaDescription:
-    "Case study for ScrapeSmart AI, an AI-powered web scraper that reads any website URL and answers user questions with intelligent, concise responses.",
+    "ScrapeSmart AI uses Next.js, TypeScript, and Gemini to answer questions about any website, reaching 1.8–3.2 second latency across 150+ tested sites.",
   liveUrl: "https://scrape-smart-ai.vercel.app/",
   githubUrl: "https://github.com/aayud22/scrape-smart-ai-chatbot-frontend-v2.0",
   ogImage: "https://ayushi-dev.vercel.app/images/hero_banner.jpg",
