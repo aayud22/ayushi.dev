@@ -30,6 +30,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem; /* keeps section links clear of the sticky header */
 }
 
 @keyframes wave {

@@ -2,14 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-
-function NavLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Link className="text-sm font-medium text-slate-700 hover:text-slate-900" href={href}>
-      {label}
-    </Link>
-  );
-}
+import { NAV_ITEMS } from "@/components/layout/nav";
+import { NavLink } from "@/components/layout/NavLink";
 
 export function SiteHeader() {
   return (
@@ -21,12 +15,10 @@ export function SiteHeader() {
             Ayushi.dev
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex">
-            <NavLink href="/#about" label="About" />
-            <NavLink href="/#skills" label="Skills" />
-            <NavLink href="/#experience" label="Experience" />
-            <NavLink href="/#projects" label="Projects" />
-            <NavLink href="/#contact" label="Contact" />
+          <nav className="hidden items-center gap-4 md:flex lg:gap-6">
+            {NAV_ITEMS.map((item) => (
+              <NavLink key={item.label} {...item} />
+            ))}
           </nav>
 
           <div className="flex items-center gap-2 md:gap-4">
@@ -34,13 +26,13 @@ export function SiteHeader() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex h-10 items-center justify-center rounded-xl border border-slate-900 bg-white px-4 text-sm font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors"
+              className="hidden md:inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-slate-900 bg-white px-4 text-sm font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors"
             >
-              Download Resume
+              <span className="hidden whitespace-pre lg:inline">Download </span>Resume
             </a>
             <Link
-              className="hidden md:inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800"
-              href="/#contact"
+              className="hidden md:inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800"
+              href="/contact"
             >
               Hire Me
             </Link>

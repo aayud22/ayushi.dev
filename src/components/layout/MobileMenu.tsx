@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { NAV_ITEMS, getAriaCurrent } from "@/components/layout/nav";
 
 export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
@@ -22,41 +25,17 @@ export function MobileMenu() {
 
       {isOpen && (
         <div className="absolute left-0 top-16 w-full bg-white border-b border-slate-200 shadow-lg py-4 px-6 flex flex-col gap-4 z-50">
-          <Link
-            href="/#about"
-            onClick={closeMenu}
-            className="flex items-center text-base font-medium text-slate-700 hover:text-slate-900 h-12 border-b border-slate-100"
-          >
-            About
-          </Link>
-          <Link
-            href="/#skills"
-            onClick={closeMenu}
-            className="flex items-center text-base font-medium text-slate-700 hover:text-slate-900 h-12 border-b border-slate-100"
-          >
-            Skills
-          </Link>
-          <Link
-            href="/#experience"
-            onClick={closeMenu}
-            className="flex items-center text-base font-medium text-slate-700 hover:text-slate-900 h-12 border-b border-slate-100"
-          >
-            Experience
-          </Link>
-          <Link
-            href="/#projects"
-            onClick={closeMenu}
-            className="flex items-center text-base font-medium text-slate-700 hover:text-slate-900 h-12 border-b border-slate-100"
-          >
-            Projects
-          </Link>
-          <Link
-            href="/#contact"
-            onClick={closeMenu}
-            className="flex items-center text-base font-medium text-slate-700 hover:text-slate-900 h-12 border-b border-slate-100"
-          >
-            Contact
-          </Link>
+          {NAV_ITEMS.map(({ href, label }) => (
+            <Link
+              key={label}
+              href={href}
+              onClick={closeMenu}
+              aria-current={getAriaCurrent(href, pathname)}
+              className="flex items-center text-base font-medium text-slate-700 underline-offset-8 hover:text-slate-900 h-12 border-b border-slate-100 aria-[current]:text-slate-900 aria-[current]:underline aria-[current]:decoration-2"
+            >
+              {label}
+            </Link>
+          ))}
 
           <a
             href="/resume.pdf"
@@ -69,7 +48,7 @@ export function MobileMenu() {
           </a>
 
           <Link
-            href="/#contact"
+            href="/contact"
             onClick={closeMenu}
             className="flex h-12 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-base font-semibold text-white hover:bg-slate-800"
           >

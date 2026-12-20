@@ -19,7 +19,7 @@ export function HeroSection() {
             </div>
 
             <p className="text-lg text-slate-600 max-w-lg">
-              I craft fast, scalable, and user-focused web experiences using React.js, Next.js, and modern frontend technologies. I turn complex problems into clean, high-performance solutions.
+              I build fast, scalable web apps end to end, from React and Next.js front ends to Node.js and FastAPI back ends with PostgreSQL. I like turning complex problems into clean, high-performance products people use every day.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 w-full">
@@ -28,15 +28,6 @@ export function HeroSection() {
                 className="w-full sm:w-auto text-center px-8 py-3.5 bg-black text-white font-medium rounded-xl hover:bg-slate-800 transition-colors"
               >
                 View My Projects
-              </a>
-
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto text-center px-8 py-3.5 border border-black bg-white text-slate-900 font-medium rounded-xl hover:bg-black hover:text-white transition-colors"
-              >
-                Download Resume
               </a>
 
               <a

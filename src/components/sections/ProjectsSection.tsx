@@ -122,7 +122,16 @@ export function ProjectsSection({ pageTitle }: { pageTitle?: string }) {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-center">
+          {/* Only on the homepage: /projects is already the full list */}
+          {!pageTitle && (
+            <Link
+              href="/projects"
+              className="text-sm text-slate-600 hover:text-black underline"
+            >
+              View all projects
+            </Link>
+          )}
           <a
             target="_blank"
             rel="noopener noreferrer"

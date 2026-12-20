@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { SOCIAL_LINKS } from "@/constants";
 import { getExternalLinkProps } from "@/lib/links";
 import { Container } from "@/components/layout/Container";
+import { PAGE_LINKS } from "@/components/layout/nav";
 
 export function SiteFooter() {
   return (
@@ -10,6 +12,17 @@ export function SiteFooter() {
           <p className="text-xs text-white">
             © {new Date().getFullYear()} Ayushi Diyora. All rights reserved.
           </p>
+          <nav aria-label="Footer" className="flex items-center gap-6">
+            {PAGE_LINKS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="py-2 text-sm text-white underline-offset-4 hover:underline"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
           <div className="flex items-center gap-3">
             {SOCIAL_LINKS.slice(0, 3).map((s) => {
               const Icon = s.icon;

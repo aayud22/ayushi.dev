@@ -44,11 +44,6 @@ export const scrapesmartAi: CaseStudy = {
       ],
     },
     {
-      icon: "LayoutGrid",
-      heading: "The hardest problem",
-      body: "[HARDEST PROBLEM: describe one real backend problem you solved, e.g. scraping JavaScript-heavy pages, prompt design, or request timeouts]",
-    },
-    {
       icon: "Zap",
       heading: "Results",
       body: [

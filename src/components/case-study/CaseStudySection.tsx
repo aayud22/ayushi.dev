@@ -1,11 +1,13 @@
-import { CaseStudySection as CaseStudySectionType } from "@/content/case-studies/types";
-import { AlertCircle, Cpu, LayoutGrid, Zap, Rocket } from "lucide-react";
+import {
+  getSectionText,
+  type CaseStudySection as CaseStudySectionType,
+} from "@/content/case-studies/types";
+import { AlertCircle, Cpu, Zap, Rocket } from "lucide-react";
 import React from "react";
 
 const iconMap = {
   AlertCircle,
   Cpu,
-  LayoutGrid,
   Zap,
   Rocket,
 };
@@ -15,6 +17,8 @@ interface CaseStudySectionProps {
 }
 
 export function CaseStudySection({ section }: CaseStudySectionProps) {
+  if (!getSectionText(section)) return null;
+
   const Icon = iconMap[section.icon];
 
   return (
@@ -24,7 +28,7 @@ export function CaseStudySection({ section }: CaseStudySectionProps) {
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 m-0">{section.heading}</h2>
       </div>
       <p className="text-slate-600 leading-relaxed text-base sm:text-lg m-0">
-        {typeof section.body === "string" ? (
+        {!Array.isArray(section.body) ? (
           section.body
         ) : (
           section.body.map((segment, index) => {

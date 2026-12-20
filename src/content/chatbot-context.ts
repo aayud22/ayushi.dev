@@ -2,6 +2,7 @@ import { EXPERIENCE, getYearsOfExperience } from "@/constants/experience";
 import { SKILL_GROUPS } from "@/constants/skills";
 import { PROJECTS } from "@/constants/projects";
 import { CASE_STUDIES } from "@/content/case-studies";
+import { getSectionText } from "@/content/case-studies/types";
 import { FAQ_ITEMS } from "@/content/faq";
 
 const yearsExp = getYearsOfExperience();
@@ -26,12 +27,8 @@ function buildContext(): string {
     if (caseStudy) {
       const sectionTexts = caseStudy.sections
         .map((sec) => {
-          const body = Array.isArray(sec.body)
-            ? sec.body.map((b) => b.value).join("")
-            : sec.body;
-          // Skip unfilled "[PLACEHOLDER: ...]" sections so the bot never quotes them.
-          if (body.trim().startsWith("[")) return null;
-          return `  [${sec.heading}]: ${body}`;
+          const body = getSectionText(sec);
+          return body ? `  [${sec.heading}]: ${body}` : null;
         })
         .filter(Boolean)
         .join("\n");
