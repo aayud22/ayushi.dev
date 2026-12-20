@@ -16,7 +16,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     id: "scope",
     step: 2,
     title: "Scope & timeline",
-    description: "I share a clear scope, timeline, and cost estimate before any work begins — no surprises.",
+    description: "I share a clear scope and timeline before any work begins — no surprises.",
   },
   {
     id: "build",

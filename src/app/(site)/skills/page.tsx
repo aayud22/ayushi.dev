@@ -1,12 +1,22 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+import CursorRings from "@/components/ui/CursorRings";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { SkillsSection } from "@/components/sections/SkillsSection";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Skills | Ayushi Diyora",
   description:
-    "Explore Ayushi Diyora's frontend and full-stack skills, including Next.js, React, TypeScript, APIs, databases, and tools for building performant web apps.",
-  alternates: { canonical: "https://ayushi-dev.vercel.app/skills" },
-};
+    "Explore Ayushi Diyora's full-stack skills, including React, Next.js, TypeScript, Node.js, Python, FastAPI, PostgreSQL, and LangChain.",
+  path: "/skills",
+});
 
 export default function SkillsPage() {
-  return null;
+  return (
+    <PageLayout>
+      <main className="w-full flex-1">
+        <CursorRings />
+        <SkillsSection pageTitle="Skills" />
+      </main>
+    </PageLayout>
+  );
 }

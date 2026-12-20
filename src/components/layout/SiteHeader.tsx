@@ -30,6 +30,14 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2 md:gap-4">
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex h-10 items-center justify-center rounded-xl border border-slate-900 bg-white px-4 text-sm font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors"
+            >
+              Download Resume
+            </a>
             <Link
               className="hidden md:inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800"
               href="/#contact"

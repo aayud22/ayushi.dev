@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ayushi Diyora | Frontend Developer",
-    short_name: "Ayushi",
+    name: "Ayushi Diyora | Full Stack Developer",
+    short_name: "Ayushi Diyora",
     description:
-      "Portfolio of Ayushi Diyora, a Frontend Developer specializing in React.js, Next.js, and TypeScript.",
+      "Portfolio of Ayushi Diyora, a Full Stack Developer specializing in React, Next.js, Node.js, and TypeScript.",
     start_url: "/",
     display: "standalone",
     background_color: "#f8fafc",

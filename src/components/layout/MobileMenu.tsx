@@ -57,11 +57,21 @@ export function MobileMenu() {
           >
             Contact
           </Link>
-          
+
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+            className="mt-2 flex h-12 w-full items-center justify-center rounded-xl border border-slate-900 bg-white px-4 text-base font-semibold text-slate-900 hover:bg-slate-900 hover:text-white"
+          >
+            Download Resume
+          </a>
+
           <Link
             href="/#contact"
             onClick={closeMenu}
-            className="mt-2 flex h-12 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-base font-semibold text-white hover:bg-slate-800"
+            className="flex h-12 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-base font-semibold text-white hover:bg-slate-800"
           >
             Hire Me
           </Link>

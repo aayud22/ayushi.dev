@@ -10,9 +10,9 @@ export type ExperienceItem = {
 export const EXPERIENCE: ExperienceItem[] = [
   {
     company: "CodeAlchemy Pvt Ltd",
-    role: "Frontend Developer",
-    location: "Surat, Gujarat",
-    start: "June 2022",
+    role: "Senior Front-End Developer",
+    location: "Surat",
+    start: "Jun 2022",
     end: "Present",
     bullets: [
       "Developed and maintained production web applications and dashboards using React.js, Next.js, TypeScript, and Tailwind CSS, focusing on responsive, reusable, and scalable UI components.",

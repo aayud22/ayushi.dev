@@ -7,13 +7,13 @@ export type FAQItem = {
 export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "availability",
-    question: "Are you available for freelance projects?",
-    answer: "Yes — I'm available for freelance and contract projects, especially web applications, dashboards, and modern frontend experiences.",
+    question: "Are you open to new roles?",
+    answer: "Yes — I'm a Full Stack Developer open to full-time remote roles. I'm based in India (IST) and comfortable overlapping with US, UK and Australian time zones.",
   },
   {
     id: "tech-stack",
     question: "What's your tech stack?",
-    answer: "My primary stack is React.js, Next.js, TypeScript, JavaScript, and Tailwind CSS. I also work with TanStack Query, Redux Toolkit, REST APIs, Node.js, Supabase, and MongoDB.",
+    answer: "I'm a Full Stack Developer. On the front end I use React.js, Next.js, TypeScript, and Tailwind CSS; on the back end I use Node.js, Express.js, and Python (FastAPI), with PostgreSQL, Prisma, MongoDB, and Supabase for data. I also build AI features with LangChain and Google Gemini.",
   },
   {
     id: "response-time",
@@ -21,13 +21,8 @@ export const FAQ_ITEMS: FAQItem[] = [
     answer: "Usually within 24 hours via email.",
   },
   {
-    id: "international-clients",
-    question: "Do you work with international/overseas clients?",
-    answer: "Yes — I'm comfortable working with international clients, async communication, and overlapping time zones.",
-  },
-  {
-    id: "pricing",
-    question: "What's your pricing/rates like?",
-    answer: "Every project is different, so I quote based on scope and requirements rather than a fixed price list. Book a free 30-minute call and I'll walk through your project and give you a clear estimate.",
+    id: "international-teams",
+    question: "Are you comfortable working with international teams?",
+    answer: "Yes — I'm comfortable working with international teams, async communication, and overlapping time zones.",
   },
 ];

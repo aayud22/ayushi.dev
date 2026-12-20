@@ -36,7 +36,7 @@ function ProjectCard({ p }: { p: Project }) {
           </span>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-slate-600 line-clamp-3">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 line-clamp-4">
           {p?.description}
         </p>
 
@@ -59,7 +59,7 @@ function ProjectCard({ p }: { p: Project }) {
               rel="noopener noreferrer"
               className="inline-flex h-10 flex-1 items-center justify-center rounded-sm bg-slate-900 hover:bg-transparent hover:text-black px-3 text-sm font-semibold text-white transition-colors duration-200 border border-black text-center whitespace-nowrap"
             >
-              Live Demo
+              {p?.liveLabel ?? "Live Demo"}
             </a>
           )}
           {p?.githubUrl && (
@@ -69,13 +69,23 @@ function ProjectCard({ p }: { p: Project }) {
               rel="noopener noreferrer"
               className="inline-flex h-10 flex-1 items-center justify-center rounded-sm border border-black bg-white px-3 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white text-center whitespace-nowrap"
             >
-              GitHub
+              {p?.backendGithubUrl ? "Frontend Repo" : "GitHub"}
+            </a>
+          )}
+          {p?.backendGithubUrl && (
+            <a
+              target="_blank"
+              href={p.backendGithubUrl}
+              rel="noopener noreferrer"
+              className="inline-flex h-10 flex-1 items-center justify-center rounded-sm border border-black bg-white px-3 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white text-center whitespace-nowrap"
+            >
+              Backend Repo
             </a>
           )}
           {p?.hasCaseStudy && p?.caseStudyUrl && (
             <Link
               href={p.caseStudyUrl}
-              className="inline-flex h-10 flex-[1_1_100%] sm:flex-1 items-center justify-center rounded-sm border border-black bg-white px-3 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white text-center whitespace-nowrap"
+              className="inline-flex h-10 flex-[1_1_100%] items-center justify-center rounded-sm border border-black bg-white px-3 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white text-center whitespace-nowrap"
             >
               View Case Study
             </Link>
@@ -86,14 +96,21 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-export function ProjectsSection() {
+// pageTitle: set on the standalone page, where this heading is the page's H1.
+export function ProjectsSection({ pageTitle }: { pageTitle?: string }) {
   return (
     <section id="projects" className="pt-16 pb-8 md:pt-24 md:pb-12 bg-white">
       <Container>
         <div className="mx-auto mb-12 text-center">
-          <h2 className="text-4xl font-bold tracking-tight text-black">
-            Selected <span className="text-slate-400">Work</span>
-          </h2>
+          {pageTitle ? (
+            <h1 className="text-4xl font-bold tracking-tight text-black">
+              {pageTitle}
+            </h1>
+          ) : (
+            <h2 className="text-4xl font-bold tracking-tight text-black">
+              Selected <span className="text-slate-400">Work</span>
+            </h2>
+          )}
           <p className="mt-3 text-slate-600 max-w-md mx-auto">
             Real projects that solved real problems. From concept to production.
           </p>

@@ -12,7 +12,7 @@ type Message = {
 
 const STARTER_QUESTIONS = [
   "What's your tech stack?",
-  "Are you available for freelance?",
+  "Are you open to full-time remote roles?",
   "Tell me about ScrapeSmart AI",
   "How many years of experience?",
 ];

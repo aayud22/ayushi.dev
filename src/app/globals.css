@@ -107,3 +107,9 @@ html {
   scrollbar-width: thin;
   scrollbar-color: #0f172a #f8fafc;
 }
+/* Scroll reveal: no fade at all for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+  }
+}

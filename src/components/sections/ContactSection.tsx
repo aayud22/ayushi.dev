@@ -3,20 +3,27 @@ import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { CopyIconButton } from "@/components/ui/CopyIconButton";
 
-export function ContactSection() {
+// pageTitle: set on the standalone page, where this heading is the page's H1.
+export function ContactSection({ pageTitle }: { pageTitle?: string }) {
   return (
     <section id="contact" className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
       <Container>
         <div className="flex flex-col gap-10 md:flex-row md:items-center">
           <div className="w-full md:basis-5/12 md:self-auto">
-            <h2 className="text-4xl font-bold tracking-tight text-black">
-  Let&apos;s <span className="text-slate-400">build</span>
-  <br />
-  something great together
-</h2>
+            {pageTitle ? (
+              <h1 className="text-4xl font-bold tracking-tight text-black">
+                {pageTitle}
+              </h1>
+            ) : (
+              <h2 className="text-4xl font-bold tracking-tight text-black">
+                Let&apos;s <span className="text-slate-400">build</span>
+                <br />
+                something great together
+              </h2>
+            )}
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-600">
-              I&apos;m always open to freelance opportunities, especially ambitious and large-scale projects.
-              If you have an idea, collaboration, or any questions, feel free to reach out.
+              Open to full-time remote roles. Based in India (IST), comfortable overlapping with US, UK and Australian time zones.
+              If you have a role in mind or any questions, feel free to reach out.
             </p>
 
             <div className="mt-6 flex flex-col gap-1.5 text-base font-semibold text-slate-900 sm:flex-row sm:flex-wrap sm:items-center">

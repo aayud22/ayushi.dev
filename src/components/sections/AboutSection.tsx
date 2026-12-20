@@ -29,9 +29,9 @@ export function AboutSection() {
 
             <div className="space-y-5 text-[15px] leading-relaxed text-slate-600">
   <p>
-    With over {yearsOfExperience} years as a Frontend Developer, I
-    design and build fast, scalable, and delightful web
-    experiences using React.js and Next.js.
+    I&apos;m a Full Stack Developer with {yearsOfExperience}+ years of
+    experience building web apps with React, Next.js, TypeScript,
+    Node.js and Python (FastAPI).
   </p>
 
   <p>

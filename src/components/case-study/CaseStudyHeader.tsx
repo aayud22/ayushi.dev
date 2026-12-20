@@ -4,9 +4,10 @@ interface CaseStudyHeaderProps {
   title: string;
   liveUrl?: string;
   githubUrl?: string;
+  backendGithubUrl?: string;
 }
 
-export function CaseStudyHeader({ title, liveUrl, githubUrl }: CaseStudyHeaderProps) {
+export function CaseStudyHeader({ title, liveUrl, githubUrl, backendGithubUrl }: CaseStudyHeaderProps) {
   return (
     <>
       <div className="mb-10">
@@ -40,7 +41,17 @@ export function CaseStudyHeader({ title, liveUrl, githubUrl }: CaseStudyHeaderPr
             rel="noopener noreferrer"
             className="inline-flex h-10 items-center justify-center rounded-sm border border-black bg-white px-6 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white"
           >
-            GitHub
+            {backendGithubUrl ? "Frontend Repo" : "GitHub"}
+          </a>
+        )}
+        {backendGithubUrl && (
+          <a
+            target="_blank"
+            href={backendGithubUrl}
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center justify-center rounded-sm border border-black bg-white px-6 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white"
+          >
+            Backend Repo
           </a>
         )}
       </div>

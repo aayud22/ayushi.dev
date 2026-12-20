@@ -6,49 +6,27 @@ import ChatWidget from "@/components/chatbot/ChatWidget";
 import { getYearsOfExperience } from "@/constants/experience";
 import { GoogleAnalyticsPageview } from "@/components/analytics/GoogleAnalyticsPageview";
 import { FAQ_ITEMS } from "@/content/faq";
+import { JOB_TITLE, SITE_URL, pageMetadata } from "@/lib/site";
 
 const SITE_TITLE =
-  "Ayushi Diyora | Frontend & Full-Stack Next.js Developer";
-const JOB_TITLE = "Ayushi Diyora | Frontend & Full-Stack Next.js Developer";
-const SITE_URL = "https://ayushi-dev.vercel.app";
-const yearsExp = getYearsOfExperience();
+  "Ayushi Diyora | Full Stack Developer (React, Next.js, Node.js)";
+const SITE_DESCRIPTION = `Ayushi Diyora is a ${JOB_TITLE} with ${getYearsOfExperience()}+ years of experience in React, Next.js, Node.js, TypeScript and Python, open to full-time remote roles.`;
 
 export const metadata: Metadata = {
-  title: SITE_TITLE,
-  description: `Ayushi Diyora — Frontend & Full-Stack Next.js Developer (${yearsExp}+ yrs exp) building fast React, TypeScript & AI web apps. Available for freelance.`,
-  keywords: ["Ayushi", "Full Stack Developer", "Next.js", "React", "MERN Stack", "Frontend Developer", "Backend Developer", "Software Engineer", "Surat", "Gujarat"],
-  authors: [{ name: "Ayushi", url: "https://ayushi-dev.vercel.app/" }],
-  creator: "Ayushi",
-  publisher: "Ayushi",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    path: "/",
+  }),
+  keywords: ["Ayushi Diyora", "Full Stack Developer", "Next.js", "React", "MERN Stack", "Frontend Developer", "Backend Developer", "Software Engineer", "Surat", "Gujarat"],
+  authors: [{ name: "Ayushi Diyora", url: `${SITE_URL}/` }],
+  creator: "Ayushi Diyora",
+  publisher: "Ayushi Diyora",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
-  },
-  alternates: {
-    canonical: "https://ayushi-dev.vercel.app/",
-  },
-  openGraph: {
-    title: SITE_TITLE,
-    description: `Check out my latest web development projects, skills, and experience as a ${JOB_TITLE}.`,
-    url: "https://ayushi-dev.vercel.app/",
-    siteName: "Ayushi's Portfolio",
-    images: [
-      {
-        url: "https://ayushi-dev.vercel.app/images/hero_banner.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Ayushi Portfolio Preview",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: `Portfolio of Ayushi, a passionate ${JOB_TITLE} building performant web apps.`,
-    images: ["https://ayushi-dev.vercel.app/images/hero_banner.jpg"],
   },
   robots: {
     index: true,
@@ -110,8 +88,14 @@ export default function RootLayout({
           "Tailwind CSS",
           "Node.js",
           "Express.js",
+          "FastAPI",
+          "PostgreSQL",
+          "Prisma",
           "MongoDB",
           "Supabase",
+          "LangChain",
+          "Google Gemini",
+          "Stripe",
           "TanStack Query",
           "Redux Toolkit",
           "Full-Stack Development",

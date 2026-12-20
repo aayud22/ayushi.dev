@@ -1,46 +1,46 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 import { CASE_STUDIES } from "@/content/case-studies";
 
+// Update a route's lastModified by hand when its content really changes.
+// Case study dates live in each case study's `lastUpdated` field.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://ayushi-dev.vercel.app";
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      lastModified: now,
+      url: SITE_URL,
+      lastModified: "2026-12-20",
       changeFrequency: "weekly",
       priority: 1.0,
       alternates: {
         languages: {
-          "en-US": baseUrl,
+          "en-US": SITE_URL,
         },
       },
     },
     {
-      url: `${baseUrl}/projects`,
-      lastModified: now,
+      url: `${SITE_URL}/projects`,
+      lastModified: "2026-12-20",
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/skills`,
-      lastModified: now,
+      url: `${SITE_URL}/skills`,
+      lastModified: "2026-12-20",
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: now,
+      url: `${SITE_URL}/contact`,
+      lastModified: "2026-12-20",
       changeFrequency: "monthly",
       priority: 0.7,
     },
   ];
 
-  const caseStudyRoutes: MetadataRoute.Sitemap = Object.keys(CASE_STUDIES).map(
-    (slug) => ({
-      url: `${baseUrl}/projects/${slug}`,
-      lastModified: now,
+  const caseStudyRoutes: MetadataRoute.Sitemap = Object.values(CASE_STUDIES).map(
+    (caseStudy) => ({
+      url: `${SITE_URL}/projects/${caseStudy.slug}`,
+      lastModified: caseStudy.lastUpdated,
       changeFrequency: "monthly",
       priority: 0.7,
     })

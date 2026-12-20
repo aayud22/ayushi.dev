@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { OG_IMAGE, SITE_URL, pageMetadata } from "@/lib/site";
 import { Container } from "@/components/layout/Container";
 import { PageLayout } from "@/components/layout/PageLayout";
 import CursorRings from "@/components/ui/CursorRings";
@@ -28,35 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const url = `https://ayushi-dev.vercel.app/projects/${slug}`;
-
-  return {
+  return pageMetadata({
     title: caseStudy.metaTitle,
     description: caseStudy.metaDescription,
-    alternates: { canonical: url },
-    openGraph: {
-      title: caseStudy.metaTitle,
-      description: caseStudy.metaDescription,
-      url,
-      siteName: "Ayushi's Portfolio",
-      images: [
-        {
-          url: caseStudy.ogImage,
-          width: 1200,
-          height: 630,
-          alt: caseStudy.title,
-        },
-      ],
-      locale: "en_US",
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: caseStudy.metaTitle,
-      description: caseStudy.metaDescription,
-      images: [caseStudy.ogImage],
-    },
-  };
+    path: `/projects/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -67,7 +45,7 @@ export default async function CaseStudyPage({ params }: Props) {
     notFound();
   }
 
-  const url = `https://ayushi-dev.vercel.app/projects/${slug}`;
+  const url = `${SITE_URL}/projects/${slug}`;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -78,15 +56,15 @@ export default async function CaseStudyPage({ params }: Props) {
         applicationCategory: "WebApplication",
         operatingSystem: "Web",
         url: caseStudy.liveUrl ?? url,
-        image: caseStudy.ogImage,
-        author: { "@id": "https://ayushi-dev.vercel.app/#person" },
+        image: OG_IMAGE.url,
+        author: { "@id": `${SITE_URL}/#person` },
       },
       {
         "@type": "Article",
         headline: caseStudy.title,
         description: caseStudy.metaDescription,
-        image: caseStudy.ogImage,
-        author: { "@id": "https://ayushi-dev.vercel.app/#person" },
+        image: OG_IMAGE.url,
+        author: { "@id": `${SITE_URL}/#person` },
         mainEntityOfPage: url,
       },
     ],
@@ -108,9 +86,10 @@ export default async function CaseStudyPage({ params }: Props) {
               title={caseStudy.title} 
               liveUrl={caseStudy.liveUrl} 
               githubUrl={caseStudy.githubUrl} 
+              backendGithubUrl={caseStudy.backendGithubUrl}
             />
             
-            <CaseStudyMetrics metrics={caseStudy.metrics} />
+            <CaseStudyMetrics metrics={caseStudy.metrics} note={caseStudy.metricsNote} />
 
             <div className="space-y-6">
               {caseStudy.sections.map((section, index) => (

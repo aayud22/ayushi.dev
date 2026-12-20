@@ -1,28 +1,28 @@
 # Ayushi Diyora
 
-> Frontend & Full-Stack Next.js Developer based in Surat, Gujarat, India.
+> Full Stack Developer based in Surat, Gujarat, India.
 
 ## Identity and Availability
 
-Ayushi Diyora is a frontend and full-stack web developer with 4+ years of experience building web applications, dashboards, and responsive digital products. Based in Surat, Gujarat, India, she is open to global remote work and freelance contracts.
+Ayushi Diyora is a Full Stack Developer with 4+ years of experience building web applications, dashboards, and responsive digital products. Based in Surat, Gujarat, India, she is open to full-time remote roles and comfortable overlapping with US, UK and Australian time zones.
 
 - Website: https://ayushi-dev.vercel.app
 - Location: Surat, Gujarat, India
 - Experience: 4+ years
-- Availability: Global remote roles and freelance contracts
+- Availability: Full-time remote roles
 
 ## Core Stack and Proven Impact
 
-- **Frontend:** React.js, Next.js 15 (App Router), TypeScript, JavaScript, Tailwind CSS
-- **Backend and data:** Node.js, Express.js, MongoDB, Supabase
+- **Frontend:** React.js, Next.js (App Router), TypeScript, JavaScript, Tailwind CSS
+- **Backend and data:** Node.js, Express.js, Python, FastAPI, PostgreSQL, Prisma, MongoDB, Supabase
+- **AI and integrations:** LangChain, Google Gemini, Stripe
 - **State and fetching:** TanStack Query, Redux Toolkit
 - **Professional impact:** Improved frontend application performance by 40% at CodeAlchemy Pvt Ltd through code optimization, efficient rendering, and frontend performance practices.
 
 ## Key Projects and Case Studies
 
 - [ScrapeSmart AI case study](https://ayushi-dev.vercel.app/projects/scrapesmart-ai): Replaces brittle selector-based scraping with conversational website Q&A; tested on 150+ sites with 1.8–3.2 second end-to-end latency.
-- [Lumina Metrics](https://lumina-metrics-ad.vercel.app/): Combines KPI tracking, data visualizations, and activity insights in a responsive SaaS analytics dashboard.
-- [Growchief](https://prod-grow-chief-nine.vercel.app/): Helps farmers and stakeholders explore an agricultural platform through intuitive navigation and a responsive interface.
+- [Lumina Metrics](https://lumina-metrics-ad.vercel.app/dashboard?demo=true): Combines KPI tracking, data visualizations, and activity insights in a responsive SaaS analytics dashboard.
 - [TG Immigration](https://tgimmigration.com): Presents immigration services through a clear, mobile-friendly client-facing website.
 
 ## Profiles and Direct Contact

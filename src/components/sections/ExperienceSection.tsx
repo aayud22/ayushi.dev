@@ -31,7 +31,7 @@ function ExperienceItem({ item }: { item: ExperienceItem }) {
         </div>
 
         <p className="text-sm font-medium text-white/70 md:mt-1">
-          {item.start} - {item.end}
+          {item.start} – {item.end}
         </p>
       </div>
 

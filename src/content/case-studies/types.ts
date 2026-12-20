@@ -17,7 +17,9 @@ export type CaseStudy = {
   metaDescription: string;
   liveUrl?: string;
   githubUrl?: string;
-  ogImage: string;
+  backendGithubUrl?: string; // When set, githubUrl is labelled "Frontend Repo"
+  lastUpdated: string; // YYYY-MM-DD, used in the sitemap
   metrics: CaseStudyMetric[];
+  metricsNote?: string; // Short caveat shown under the metrics
   sections: CaseStudySection[];
 };

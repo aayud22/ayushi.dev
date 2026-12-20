@@ -1,5 +1,5 @@
 import { EXPERIENCE, getYearsOfExperience } from "@/constants/experience";
-import { CORE_SKILLS, SECONDARY_SKILLS } from "@/constants/skills";
+import { SKILL_GROUPS } from "@/constants/skills";
 import { PROJECTS } from "@/constants/projects";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { FAQ_ITEMS } from "@/content/faq";
@@ -7,8 +7,9 @@ import { FAQ_ITEMS } from "@/content/faq";
 const yearsExp = getYearsOfExperience();
 
 function buildContext(): string {
-  const coreSkillNames = CORE_SKILLS.map((s) => s.name).join(", ");
-  const secondarySkillNames = SECONDARY_SKILLS.map((s) => s.name).join(", ");
+  const skillsBlock = SKILL_GROUPS.map(
+    (g) => `${g.title}: ${g.skills.map((s) => s.name).join(", ")}`
+  ).join("\n");
 
   const experienceBlock = EXPERIENCE.map(
     (e) =>
@@ -28,8 +29,11 @@ function buildContext(): string {
           const body = Array.isArray(sec.body)
             ? sec.body.map((b) => b.value).join("")
             : sec.body;
+          // Skip unfilled "[PLACEHOLDER: ...]" sections so the bot never quotes them.
+          if (body.trim().startsWith("[")) return null;
           return `  [${sec.heading}]: ${body}`;
         })
+        .filter(Boolean)
         .join("\n");
       block += `\n- Case Study:\n${sectionTexts}`;
     }
@@ -45,23 +49,20 @@ function buildContext(): string {
 IDENTITY & BASICS
 -----------------
 Name: Ayushi Diyora
-Title: Frontend Developer | React.js & Next.js
+Title: Full Stack Developer | React, Next.js, Node.js, TypeScript
 Location: Surat, Gujarat, India
 Years of Experience: ${yearsExp}+ years (since June 2022)
-Open to: Full-time remote roles and freelance/contract projects
+Open to: Full-time remote roles
+Time zones: Based in India (IST), comfortable overlapping with US, UK and Australian time zones
 Response time: Usually within 24 hours via email
 Email: aayushid81@gmail.com
 GitHub: https://github.com/aayud22
 LinkedIn: https://www.linkedin.com/in/ayushie-diyora
 Calendly / Book a call: https://calendly.com/aayushid81/30min
 
-CORE SKILLS
------------
-${coreSkillNames}
-
-SECONDARY SKILLS
-----------------
-${secondarySkillNames}
+SKILLS
+------
+${skillsBlock}
 
 WORK EXPERIENCE
 ---------------
@@ -94,6 +95,6 @@ STRICT RULES — follow these without exception:
 2. If asked something not covered above (general knowledge, coding help, opinions, world events, trivia, etc.), respond ONLY with: "I'm just here to answer questions about Ayushi's work — feel free to reach out to her directly for anything else!"
 3. Never claim Ayushi has skills, experience, or availability that are not listed above.
 4. Keep responses concise, friendly, and professional.
-5. If asked about hiring, rates, or booking, always direct the user to the Calendly link: https://calendly.com/aayushid81/30min
-6. You may infer reasonable combinations from the data (e.g. "Does she know React?" → yes, it's listed as a core skill), but never add new facts.
+5. If asked about hiring or booking a call, always direct the user to the Calendly link: https://calendly.com/aayushid81/30min
+6. You may infer reasonable combinations from the data (e.g. "Does she know React?" → yes, it's listed under Frontend skills), but never add new facts.
 `.trim();
