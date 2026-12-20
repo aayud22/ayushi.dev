@@ -3,18 +3,49 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { BookOpen, Github } from "lucide-react";
 import type { Project } from "@/constants/projects";
 import { PROJECTS, SOCIAL_LINKS } from "@/constants";
+import { getExternalLinkProps } from "@/lib/links";
 import { Container } from "@/components/layout/Container";
 
 const FALLBACK_IMAGE =
   "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNDAwIDMwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y4ZmFmYyIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzk0YTNiOCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgTm90IEZvdW5kPC90ZXh0Pjwvc3ZnPg==";
 
+function IconLink({
+  href,
+  label,
+  project,
+  children,
+}: {
+  href: string;
+  label: string;
+  project: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-label={`${project}: ${label}`}
+      {...getExternalLinkProps(href)}
+      className="group/icon relative inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1 rounded-sm border border-black bg-white px-2 text-xs font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white"
+    >
+      {children}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-full right-0 z-10 mb-2 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-normal text-slate-700 opacity-0 shadow-lg transition-opacity duration-150 group-hover/icon:opacity-100 group-focus-visible/icon:opacity-100"
+      >
+        {label}
+      </span>
+    </Link>
+  );
+}
+
 function ProjectCard({ p }: { p: Project }) {
   const [imgSrc, setImgSrc] = useState(p?.image);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-md">
+    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-md">
       <div className="group relative aspect-video w-full overflow-hidden bg-slate-50 border-b border-slate-100">
         <Image
           fill
@@ -51,7 +82,7 @@ function ProjectCard({ p }: { p: Project }) {
           ))}
         </div>
 
-        <div className="mt-auto pt-8 flex flex-wrap gap-3">
+        <div className="mt-auto pt-8 flex gap-2">
           {p?.liveUrl && (
             <a
               target="_blank"
@@ -63,32 +94,29 @@ function ProjectCard({ p }: { p: Project }) {
             </a>
           )}
           {p?.githubUrl && (
-            <a
-              target="_blank"
-              href={p?.githubUrl}
-              rel="noopener noreferrer"
-              className="inline-flex h-10 flex-1 items-center justify-center rounded-sm border border-black bg-white px-3 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white text-center whitespace-nowrap"
+            <IconLink
+              href={p.githubUrl}
+              label={p.backendGithubUrl ? "Frontend repo" : "GitHub repo"}
+              project={p.title}
             >
-              {p?.backendGithubUrl ? "Frontend Repo" : "GitHub"}
-            </a>
+              <Github className="h-5 w-5" aria-hidden />
+              {p.backendGithubUrl && <span aria-hidden>FE</span>}
+            </IconLink>
           )}
           {p?.backendGithubUrl && (
-            <a
-              target="_blank"
+            <IconLink
               href={p.backendGithubUrl}
-              rel="noopener noreferrer"
-              className="inline-flex h-10 flex-1 items-center justify-center rounded-sm border border-black bg-white px-3 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white text-center whitespace-nowrap"
+              label="Backend repo"
+              project={p.title}
             >
-              Backend Repo
-            </a>
+              <Github className="h-5 w-5" aria-hidden />
+              <span aria-hidden>BE</span>
+            </IconLink>
           )}
           {p?.hasCaseStudy && p?.caseStudyUrl && (
-            <Link
-              href={p.caseStudyUrl}
-              className="inline-flex h-10 flex-[1_1_100%] items-center justify-center rounded-sm border border-black bg-white px-3 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:bg-black hover:text-white text-center whitespace-nowrap"
-            >
-              View Case Study
-            </Link>
+            <IconLink href={p.caseStudyUrl} label="Case study" project={p.title}>
+              <BookOpen className="h-5 w-5" aria-hidden />
+            </IconLink>
           )}
         </div>
       </div>
@@ -116,7 +144,7 @@ export function ProjectsSection({ pageTitle }: { pageTitle?: string }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
           {PROJECTS?.map((p) => (
             <ProjectCard key={p?.id} p={p} />
           ))}

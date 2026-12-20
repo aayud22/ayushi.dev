@@ -3,7 +3,13 @@ import { Container } from "@/components/layout/Container";
 import { getYearsOfExperience } from "@/constants/experience";
 
 export function AboutSection() {
-  const yearsOfExperience = getYearsOfExperience();
+  const facts = [
+    { label: "Experience", value: `${getYearsOfExperience()}+ years` },
+    { label: "Full stack", value: "React, Node, FastAPI" },
+    { label: "Based in", value: "India (IST)" },
+    { label: "Open to", value: "Full-time remote" },
+  ];
+
   return (
     <section id="about" className="pt-8 pb-16 md:pt-12 md:pb-24 bg-white">
       <Container>
@@ -28,31 +34,28 @@ export function AboutSection() {
             </h2>
 
             <div className="space-y-5 text-[15px] leading-relaxed text-slate-600">
-  <p>
-    I&apos;m a Full Stack Developer with {yearsOfExperience}+ years of
-    experience building web apps with React, Next.js, TypeScript,
-    Node.js and Python (FastAPI).
-  </p>
-
-  <p>
-    I specialize in Next.js, React, TypeScript, Tailwind CSS, and AI
-    integration, turning complex requirements into clean,
-    high-performance applications that users love.
-  </p>
-
-  <p>
-    My approach combines pixel-perfect UI with clean, maintainable
-    code and solid API integration, ensuring every project is
-    reliable, performant, and built for real-world impact.
-  </p>
-</div>
-
-            <div className="pt-4">
-              <p className="text-sm text-slate-500">
-                Passionate about learning new technologies and delivering
-                exceptional user experiences.
+              <p>
+                I&apos;m a Senior Front-End Developer at CodeAlchemy in Surat,
+                where I&apos;ve shipped Stripe billing, real-time video and
+                scheduling. I also build full-stack projects of my own, like
+                ScrapeSmart AI.
+              </p>
+              <p>
+                I also mentor junior developers and help set the team&apos;s
+                coding standards.
               </p>
             </div>
+
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-slate-200 pt-6 md:grid-cols-4 lg:grid-cols-2">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="text-sm text-slate-500">{label}</dt>
+                  <dd className="mt-1 text-sm font-semibold text-slate-900">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </Container>

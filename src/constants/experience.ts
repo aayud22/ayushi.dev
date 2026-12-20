@@ -15,10 +15,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     start: "Jun 2022",
     end: "Present",
     bullets: [
-      "Developed and maintained production web applications and dashboards using React.js, Next.js, TypeScript, and Tailwind CSS, focusing on responsive, reusable, and scalable UI components.",
-      "Improved application performance by 40% through code optimization, efficient rendering, and frontend performance best practices.",
-      "Collaborated with cross-functional teams to translate requirements into responsive, user-focused interfaces and integrate frontend applications with REST APIs and backend services.",
-      "Mentored junior developers and established coding standards for the frontend team.",
+      "Lead front-end development for client web apps and dashboards using React, Next.js, TypeScript and Tailwind CSS.",
+      "Built the front end of a coaching SaaS platform in Next.js 14 with Redux Toolkit and TanStack Query, including Daily.co video calls, timezone-aware booking and Stripe billing.",
+      "Improved application performance by 40% through code optimisation and modern architecture.",
+      "Integrated front ends with REST APIs and Supabase, working closely with backend developers.",
+      "Built type-safe forms with React Hook Form and Zod, and admin dashboards with Recharts.",
+      "Mentor junior developers, run code reviews and set front-end coding standards.",
     ],
   },
 ];

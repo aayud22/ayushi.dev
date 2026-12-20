@@ -49,9 +49,9 @@ function ExperienceItem({ item }: { item: ExperienceItem }) {
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="bg-slate-950 py-16 md:py-24">
+    <section id="experience" className="bg-slate-950 py-10 md:py-14">
       <Container>
-        <div className="mx-auto mb-12 text-center">
+        <div className="mx-auto mb-8 text-center">
           <h2 className="text-4xl font-bold tracking-tight text-white">
             Professional <span className="text-slate-400">Journey</span>
           </h2>
